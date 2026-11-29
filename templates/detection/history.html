@@ -1,0 +1,109 @@
+
+{% extends 'detection/base.html' %}
+
+{% block title %}Detection History | TomatoCare{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>◷ Detection History</h1>
+    <p>Your previous tomato leaf image analysis records.</p>
+</div>
+
+<div class="card">
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Disease Name</th>
+                    <th>Confidence</th>
+                    <th>Date & Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for record in records %}
+                <tr>
+
+                    <!-- Uploaded Image -->
+                    <td>
+                        {% if record.image %}
+                            <img src="{{ record.image.url }}"
+                                 alt="Tomato leaf"
+                                 width="65">
+                        {% else %}
+                            No Image
+                        {% endif %}
+                    </td>
+
+                    <!-- Disease Name -->
+                    <td>
+                        {% if record.status == 'Completed' and record.disease_name %}
+                            {{ record.disease_name }}
+                        {% else %}
+                            Pending
+                        {% endif %}
+                    </td>
+
+                    <!-- Confidence -->
+                    <td>
+                        {% if record.status == 'Completed' and record.confidence != None %}
+                            {{ record.confidence|floatformat:2 }}%
+                        {% else %}
+                            --
+                        {% endif %}
+                    </td>
+
+                    <!-- Date and Time -->
+                    <td>
+                        {{ record.created_at|date:"d M Y, h:i A" }}
+                    </td>
+
+                    <!-- Prediction Status -->
+                    <td>
+                        {% if record.status == 'Completed' %}
+                            <span class="status-completed">
+                                Completed
+                            </span>
+                        {% else %}
+                            <span class="status-pending">
+                                Pending
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <!-- View Result -->
+                    <td>
+                        <a href="{% url 'prediction_result' record.id %}"
+                           class="btn">
+                            View
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty-message">
+                        No detection records found.
+                        Upload your first tomato leaf image!
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <br>
+
+    <a href="{% url 'detection' %}" class="btn">
+        + New Detection
+    </a>
+
+</div>
+
+{% endblock %}

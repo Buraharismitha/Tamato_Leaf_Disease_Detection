@@ -1,0 +1,85 @@
+
+{% extends 'detection/base.html' %}
+
+{% block title %}Dashboard | TomatoCare{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-header">
+    <div class="page-heading">
+        <h1>▦ Dashboard Overview</h1>
+        <p>Quick insights about tomato leaf disease detection.</p>
+    </div>
+
+    <a href="{% url 'detection' %}" class="btn">+ Analyze New Image</a>
+</div>
+
+<div class="stat-grid">
+    <div class="stat-card">
+        <div class="stat-icon">🌿</div>
+        <h2>{{ total_images|default:0 }}</h2>
+        <p>Total Images</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <h2>{{ healthy_images|default:0 }}</h2>
+        <p>Healthy Leaves</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">⚠️</div>
+        <h2>{{ diseased_images|default:0 }}</h2>
+        <p>Diseased Leaves</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <h2>
+            {% if average_confidence %}
+                {{ average_confidence|floatformat:1 }}%
+            {% else %}
+                --
+            {% endif %}
+        </h2>
+        <p>Average Confidence</p>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+
+    <div class="card">
+        <h3>Project Overview</h3>
+        <p>
+            TomatoCare uses deep learning image classification
+            to identify tomato leaf disease categories.
+        </p>
+        <br>
+        <a href="{% url 'disease_info' %}" class="btn">Explore Diseases</a>
+    </div>
+
+    <div class="card">
+        <h3>Recent Activity</h3>
+
+        {% for record in recent_records %}
+            <p>
+                🌿
+                {% if record.disease_name %}
+                    {{ record.disease_name }}
+                {% else %}
+                    Prediction pending
+                {% endif %}
+                — {{ record.created_at|date:"d M Y, h:i A" }}
+            </p>
+            <hr>
+        {% empty %}
+            <p>No detection records available yet.</p>
+        {% endfor %}
+
+        <br>
+        <a href="{% url 'history' %}" class="btn btn-outline">View All Records</a>
+    </div>
+
+</div>
+
+{% endblock %}

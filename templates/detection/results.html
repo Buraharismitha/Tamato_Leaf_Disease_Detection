@@ -1,0 +1,76 @@
+
+{% extends 'detection/base.html' %}
+
+{% block title %}Prediction Results | TomatoCare{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>📊 Prediction Results</h1>
+    <p>View the result for your uploaded tomato leaf image.</p>
+</div>
+
+<div class="result-grid">
+
+    <div class="card">
+        <h3>Uploaded Leaf Image</h3>
+
+        {% if record.image %}
+            <img src="{{ record.image.url }}"
+                 alt="Uploaded tomato leaf"
+                 class="result-image">
+        {% endif %}
+    </div>
+
+    <div class="result-panel">
+
+        {% if record.status == 'Completed' %}
+
+            <span class="status">Disease Classification Completed</span>
+
+            <h2 style="margin-top:15px;">
+                {{ record.disease_name }}
+            </h2>
+
+            <div class="confidence">
+                {{ record.confidence|floatformat:2 }}%
+            </div>
+
+            <p>Prediction Confidence</p>
+
+            <br>
+            <a href="{% url 'disease_info' %}" class="btn">
+                View Disease Information
+            </a>
+
+        {% else %}
+
+            <span class="status">Prediction Pending</span>
+
+            <h2 style="margin-top:15px;">Image Uploaded Successfully!</h2>
+
+            <p style="margin-top:12px;line-height:1.7;">
+                Your image has been saved. The trained CNN model
+                has not yet been connected to the Django application.
+                Once integrated, the actual disease prediction and
+                confidence score will appear here.
+            </p>
+
+        {% endif %}
+
+        <br><br>
+
+        <a href="{% url 'detection' %}" class="btn">Analyze Another Image</a>
+
+    </div>
+
+</div>
+
+<div class="card" style="margin-top:22px;">
+    <h3>Detection Details</h3>
+    <p>Record ID: {{ record.id }}</p>
+    <p>Uploaded: {{ record.created_at|date:"d M Y, h:i A" }}</p>
+    <p>Status: {{ record.status }}</p>
+</div>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TomatoCare{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🌿</div>
+            <h2>TomatoCare</h2>
+            <small>Plant Health Monitoring</small>
+        </div>
+
+        <nav class="side-nav">
+            <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">⌂ Home</a>
+            <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">▦ Dashboard</a>
+            <a href="{% url 'detection' %}" class="{% if request.resolver_match.url_name == 'detection' %}active{% endif %}">⌕ Disease Detection</a>
+            <a href="{% url 'history' %}" class="{% if request.resolver_match.url_name == 'history' %}active{% endif %}">◷ Detection History</a>
+            <a href="{% url 'disease_info' %}" class="{% if request.resolver_match.url_name == 'disease_info' %}active{% endif %}">▤ Disease Information</a>
+            <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">ⓘ About Project</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div>🌱</div>
+            <strong>Healthy Crops</strong>
+            <small>Healthy Future</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="mobile-brand">🌿 TomatoCare</div>
+            <div class="topbar-right">
+                <span>Plant Health Monitoring</span>
+                <span class="profile-icon">👤</span>
+            </div>
+        </header>
+
+        <section class="page-content">
+            {% block content %}{% endblock %}
+        </section>
+    </main>
+
+</div>
+
+</body>
+</html>

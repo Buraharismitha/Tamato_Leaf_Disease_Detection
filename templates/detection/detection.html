@@ -1,0 +1,53 @@
+
+{% extends 'detection/base.html' %}
+
+{% block title %}Disease Detection | TomatoCare{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>📷 Tomato Leaf Disease Detection</h1>
+    <p>Upload a clear tomato leaf image for analysis.</p>
+</div>
+
+<div class="card">
+    <div class="upload-layout">
+
+        <div class="tips">
+            <h3>💡 Image Tips</h3>
+            <p>✓ Use clear images</p>
+            <p>✓ Ensure good lighting</p>
+            <p>✓ Capture the whole leaf</p>
+            <p>✓ Avoid blurry images</p>
+        </div>
+
+        <div>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="upload-box">
+                    <div class="upload-icon">☁️</div>
+                    <h3>Choose a Tomato Leaf Image</h3>
+                    <p>Upload your image for disease classification.</p>
+
+                    {{ form.image }}
+
+                    {% if form.image.errors %}
+                        <p>{{ form.image.errors }}</p>
+                    {% endif %}
+
+                    <small>Supported formats: JPG, JPEG, PNG</small>
+                </div>
+
+                <div class="upload-action">
+                    <button type="submit" class="btn">
+                        🔍 Analyze Image
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

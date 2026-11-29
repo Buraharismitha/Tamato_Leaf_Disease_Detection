@@ -1,0 +1,59 @@
+
+{% extends 'detection/base.html' %}
+
+{% block title %}About Project | TomatoCare{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>ⓘ About TomatoCare</h1>
+    <p>Learn about our tomato leaf disease detection project.</p>
+</div>
+
+<div class="about-banner">
+    <h2>About the Project</h2>
+
+    <p>
+        TomatoCare is a deep learning-based tomato leaf disease
+        classification system. It uses a Convolutional Neural
+        Network (CNN) to analyze uploaded leaf images and classify
+        them into different disease categories.
+    </p>
+</div>
+
+<div class="card-grid">
+
+    <div class="card">
+        <h3>🎯 Project Objectives</h3>
+        <p>• Identify tomato leaf disease categories.</p>
+        <p>• Support early disease identification.</p>
+        <p>• Provide prediction results.</p>
+        <p>• Maintain detection history.</p>
+    </div>
+
+    <div class="card">
+        <h3>⚙️ Technologies Used</h3>
+
+        <div class="tech-list">
+            <span class="tech-item">Python</span>
+            <span class="tech-item">Django</span>
+            <span class="tech-item">TensorFlow</span>
+            <span class="tech-item">CNN</span>
+            <span class="tech-item">HTML</span>
+            <span class="tech-item">CSS</span>
+            <span class="tech-item">SQLite</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>🔬 Project Workflow</h3>
+        <p>1. Upload tomato leaf image.</p>
+        <p>2. Preprocess the image.</p>
+        <p>3. Pass the image to the trained CNN model.</p>
+        <p>4. Generate the predicted class.</p>
+        <p>5. Display and save the result.</p>
+    </div>
+
+</div>
+
+{% endblock %}

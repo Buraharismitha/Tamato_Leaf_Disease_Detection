@@ -1,0 +1,19 @@
+﻿# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Database and media
+db.sqlite3
+media/
+
+# Environment files
+.env
+.vscode/
+
+# Large trained model
+ml_model/tomato_disease_model.keras
+
+ml_model/tomato_disease_model.keras

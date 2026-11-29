@@ -1,0 +1,46 @@
+
+{% extends 'detection/base.html' %}
+
+{% block title %}Home | TomatoCare{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-text">
+        <h1>TomatoCare</h1>
+        <h2>Smart Tomato Leaf Disease Detection</h2>
+
+        <p>
+            Upload a tomato leaf image and identify possible
+            diseases using a Convolutional Neural Network (CNN).
+            Support early disease identification and healthier crops.
+        </p>
+
+        <div class="hero-actions">
+            <a href="{% url 'detection' %}" class="btn">Get Started →</a>
+            <a href="{% url 'about' %}" class="btn btn-outline">Learn More</a>
+        </div>
+    </div>
+</section>
+
+<div class="card-grid">
+    <div class="card">
+        <div class="feature-icon">🌱</div>
+        <h3>Early Detection</h3>
+        <p>Identify possible leaf diseases at an early stage.</p>
+    </div>
+
+    <div class="card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Healthy Crops</h3>
+        <p>Understand the condition of tomato leaves.</p>
+    </div>
+
+    <div class="card">
+        <div class="feature-icon">📈</div>
+        <h3>Better Yield</h3>
+        <p>Support informed crop monitoring and management.</p>
+    </div>
+</div>
+
+{% endblock %}
